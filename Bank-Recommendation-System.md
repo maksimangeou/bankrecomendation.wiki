@@ -1,19 +1,13 @@
-## Overview
-Проект предназначен для анализа финансовых транзакций пользователя и генерации персональных рекомендаций по расходам и сбережениям.
+Сервис предназначен для формирования персональных рекомендаций клиентам банка на основе их финансового поведения.
 
-## Requirements
-Смотрите [requirements](docs/wiki/requirements.md).
+## Цели проекта
+- Повышение вовлечённости клиентов за счёт персональных предложений.
+- Оптимизация продуктового портфеля клиентов.
+- Автоматизация анализа транзакционной активности.
 
-## Diagrams
-- [Компоненты](docs/wiki/diagrams/components.drawio)
-- [Классы](docs/wiki/diagrams/classes.drawio)
-- [Activity Diagram](docs/wiki/diagrams/activity.drawio)
+## Основные возможности
+- Агрегация финансовых данных клиента (`UserFinancials`).
+- Применение набора правил (Rule Engine).
+- REST API для получения рекомендаций.
+- Документация API через Swagger UI.
 
-## REST API
-[Swagger документация](docs/wiki/api/swagger.yaml)
-
-## Deployment
-Смотрите [deployment guide](docs/wiki/deployment.md)
-
-## GitHub Project
-[Project board](https://github.com/maksimangeou/bankrecomendation)
