@@ -4,7 +4,7 @@
 Проект предназначен для анализа финансовых транзакций пользователя и генерации персональных рекомендаций по расходам и сбережениям.
 
 ## Requirements
-Смотрите [requirements](docs/wiki/requirements.md).
+Смотрите [requirements](https://github.com/maksimangeou/bankrecomendation/wiki/Требования-к-системе-рекомендаций-банка-«Стар»).
 
 ## Diagrams
 - [Компоненты](docs/wiki/diagrams/components.drawio)
