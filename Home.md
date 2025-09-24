@@ -1,6 +1,6 @@
 # Bank Recommendation
 
-## Overview
+## [Overview](https://github.com/maksimangeou/bankrecomendation/wiki/Bank-Recommendation-System)
 Проект предназначен для анализа финансовых транзакций пользователя и генерации персональных рекомендаций по расходам и сбережениям.
 
 ## Requirements
