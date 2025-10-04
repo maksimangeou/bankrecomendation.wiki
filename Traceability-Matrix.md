@@ -1,62 +1,49 @@
+# Трассировка требований для проекта Bank Recommendation
 
+## Functional Requirements (FR)
 
-Документ связывает требования проекта с задачами (issues) и коммитами для обеспечения прозрачности выполнения.
-
----
-
-## 1. Functional Requirements → Issues → Commits
-
-| Требование | Issue | Commit |
-|------------|-------|--------|
-| FR-1: Настроить Spring Boot проект | Настроить Spring Boot проект | a1b2c3 |
-| FR-2: Подключить БД H2 | Подключить БД H2 | d4e5f6 |
-| FR-3: Реализовать модель UserFinancials | Реализовать модель UserFinancials | g7h8i9 |
-| FR-4: Написать SQL-запрос для UserFinancials | Написать SQL-запрос для UserFinancials | j1k2l3 |
-| FR-5: Реализовать интерфейс RecommendationRuleSet | Реализовать интерфейс RecommendationRuleSet | m4n5o6 |
-| FR-6: Добавить правила Invest500Rule / SimpleCreditRule / TopSavingRule | Добавить правило Invest500Rule<br>Добавить правило SimpleCreditRule<br>Добавить правило TopSavingRule | p7q8r9 |
-| FR-7: Реализовать RecommendationService | Реализовать RecommendationService | s1t2u3 |
-| FR-8: Реализовать RecommendationController | Реализовать RecommendationController | v4w5x6 |
-| FR-9: Подключить Swagger для API | Подключить Swagger | y7z8a9 |
-
----
-
-## 2. Non-Functional Requirements → Issues → Commits
-
-| Требование | Issue | Commit |
-|------------|-------|--------|
-| NFR-1: Покрытие правил unit-тестами | Написать unit-тесты для правил | b1c2d3 |
-| NFR-2: Проверка SQL-запросов | Протестировать SQL-запрос в БД | e4f5g6 |
-| NFR-3: Документирование проекта | Написать документацию в Wiki | h7i8j9 |
-| NFR-4: Диаграммы проекта | Нарисовать диаграмму компонентов<br>Нарисовать диаграмму активности<br>Нарисовать диаграмму развертывания | k1l2m3 |
+| ID   | Требование | Issue link | Статус |
+|------|------------|------------|--------|
+| F-01 | Система должна предоставлять сервис рекомендаций для клиентов банка. | [#12](https://github.com/maksimangeou/bankrecomendation/issues/12), [#13](https://github.com/maksimangeou/bankrecomendation/issues/13) | Done |
+| F-02 | Сервис должен определять, какие банковские продукты рекомендовать пользователю, на основании набора правил. | [#12](https://github.com/maksimangeou/bankrecomendation/issues/12) | Done |
+| F-03 | Реализовать REST-метод `GET /recommendation/<user_id>`. | [#13](https://github.com/maksimangeou/bankrecomendation/issues/13) | Done |
+| F-04 | В ответе возвращать JSON-объект с `user_id` и массивом `recommendations`. | [#14](https://github.com/maksimangeou/bankrecomendation/issues/14) | Done |
+| F-05 | Если рекомендаций нет, возвращать объект с пустым массивом `recommendations`. | [#14](https://github.com/maksimangeou/bankrecomendation/issues/14) | Done |
+| F-06 | Структуру API (путь, имена полей) изменять нельзя. | [#13](https://github.com/maksimangeou/bankrecomendation/issues/13), [#14](https://github.com/maksimangeou/bankrecomendation/issues/14) | Done |
+| F-07 | Источник данных — встраиваемая база данных **H2**, файл `transaction.mv.db`. | [#3](https://github.com/maksimangeou/bankrecomendation/issues/3) | Done |
+| F-08 | Использовать только **JDBC / JdbcTemplate** для работы с БД. | [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| F-09 | Приложение не управляет сущностями пользователей, продуктов и транзакций (без JPA). | [#3](https://github.com/maksimangeou/bankrecomendation/issues/3), [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| F-10 | Исходная база данных доступна **только для чтения**. | [#3](https://github.com/maksimangeou/bankrecomendation/issues/3), [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| F-11 | Возможность подключения второй БД для собственных сущностей при необходимости. | — | N/A |
+| F-12 | Для каждой рекомендации должны быть заданы: ID, имя, текст, набор правил. | [#8](https://github.com/maksimangeou/bankrecomendation/issues/8) – [#11](https://github.com/maksimangeou/bankrecomendation/issues/11) | Done |
+| F-13 | Все правила внутри одной рекомендации объединяются логическим **И**. | [#12](https://github.com/maksimangeou/bankrecomendation/issues/12) | Done |
+| F-14 | Внутри правила выражение «ИЛИ» трактуется как логическое **OR**. | [#9](https://github.com/maksimangeou/bankrecomendation/issues/9) – [#11](https://github.com/maksimangeou/bankrecomendation/issues/11) | Done |
+| F-15 | Пользователь считается использующим продукт, если в таблице транзакций есть хотя бы одна операция по нему. | [#6](https://github.com/maksimangeou/bankrecomendation/issues/6), [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| F-16 | Если все правила для продукта выполняются — продукт включается в список рекомендаций. | [#12](https://github.com/maksimangeou/bankrecomendation/issues/12) | Done |
+| F-17 | Приложение должно быть реализовано на **Spring Boot**. | [#2](https://github.com/maksimangeou/bankrecomendation/issues/2) | Done |
+| F-18 | Создать контроллер, сервис рекомендаций, DTO `Recommendation`, интерфейс `RecommendationRuleSet` и его реализации. | [#8](https://github.com/maksimangeou/bankrecomendation/issues/8), [#12](https://github.com/maksimangeou/bankrecomendation/issues/12), [#13](https://github.com/maksimangeou/bankrecomendation/issues/13) | Done |
+| F-19 | Создать репозиторий для выполнения SQL-запросов через `JdbcTemplate`. | [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| F-20 | Все классы должны быть спроектированы для модульного тестирования (JUnit, Mockito). | [#16](https://github.com/maksimangeou/bankrecomendation/issues/16), [#17](https://github.com/maksimangeou/bankrecomendation/issues/17) | Done |
+| F-21 | Реализации `RecommendationRuleSet` должны проверять, подходит ли пользователь под правила конкретной рекомендации. | [#8](https://github.com/maksimangeou/bankrecomendation/issues/8) – [#11](https://github.com/maksimangeou/bankrecomendation/issues/11) | Done |
+| F-22 | Использовать тестовых пользователей из БД для проверки корректности работы правил. | [#17](https://github.com/maksimangeou/bankrecomendation/issues/17) | Done |
 
 ---
 
-## 3. User Story → Issues → Commits
+## Non-Functional Requirements (NFR)
 
-**User Story:**
-> Как пользователь, я хочу получить персональные рекомендации, чтобы улучшить свой финансовый портфель.
-
-| User Story | Issue | Commit |
-|------------|-------|--------|
-| Получение персональных рекомендаций | Добавить правило Invest500Rule<br>Добавить правило SimpleCreditRule<br>Добавить правило TopSavingRule | p7q8r9 |
-| Получение рекомендаций через REST API | Реализовать RecommendationController | v4w5x6 |
-| Просмотр документации API | Подключить Swagger | y7z8a9 |
-
----
-
-## 4. Deploy Requirements → Issues → Commits
-
-| Требование | Issue | Commit |
-|------------|-------|--------|
-| DR-1: Документация по развертыванию | Добавить требования к развертыванию | n1o2p3 |
-
----
-
-## 5. Management
-
-| Действие | Issue | Commit |
-|-----------|-------|--------|
-| Настройка Kanban | Настроить GitHub Project (Kanban) | q4r5s6 |
-| Финальная проверка проекта | Финальная проверка проекта | t7u8v9 |
-
----
+| ID   | Требование | Issue link | Статус |
+|------|------------|------------|--------|
+| NF-01 | SQL-запросы должны быть оптимизированы и не содержать избыточных вычислений. | [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| NF-02 | Допускается переиспользование общих запросов с параметрами. | [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| NF-03 | Сервис не должен изменять данные в исходной БД. | [#3](https://github.com/maksimangeou/bankrecomendation/issues/3), [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| NF-04 | При отсутствии рекомендаций сервис должен корректно возвращать пустой массив. | [#14](https://github.com/maksimangeou/bankrecomendation/issues/14) | Done |
+| NF-05 | Ошибки в SQL или некорректный `user_id` не должны приводить к сбою приложения. | [#13](https://github.com/maksimangeou/bankrecomendation/issues/13), [#14](https://github.com/maksimangeou/bankrecomendation/issues/14) | Done |
+| NF-06 | Архитектура должна позволять легко добавлять новые рекомендации и правила. | [#8](https://github.com/maksimangeou/bankrecomendation/issues/8) – [#12](https://github.com/maksimangeou/bankrecomendation/issues/12) | Done |
+| NF-07 | Сервис должен поддерживать возможность интеграции дополнительных источников данных. | [#12](https://github.com/maksimangeou/bankrecomendation/issues/12) | Done |
+| NF-08 | Компоненты должны быть покрыты модульными тестами (JUnit + Mockito). | [#16](https://github.com/maksimangeou/bankrecomendation/issues/16) | Done |
+| NF-09 | SQL-логика должна быть проверяема с помощью тестовой БД. | [#17](https://github.com/maksimangeou/bankrecomendation/issues/17) | Done |
+| NF-10 | Использовать только **Spring Boot**, **JdbcTemplate** и **H2**. | [#2](https://github.com/maksimangeou/bankrecomendation/issues/2), [#3](https://github.com/maksimangeou/bankrecomendation/issues/3), [#7](https://github.com/maksimangeou/bankrecomendation/issues/7) | Done |
+| NF-11 | Формат ответа — **JSON**. | [#14](https://github.com/maksimangeou/bankrecomendation/issues/14) | Done |
+| NF-12 | Код должен быть оформлен в **Git**, с ветками и историей изменений. | — | Done |
+| NF-13 | Архитектура должна поддерживать расширение функционала (новые правила, БД и т.д.). | [#12](https://github.com/maksimangeou/bankrecomendation/issues/12) | Done |
+| NF-14 | Текущая версия — **MVP**, допускаются доработки после обратной связи. | — | Done |
