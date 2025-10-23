@@ -1,6 +1,6 @@
 # Содержание
 
-1. [Bank Recommendation System](https://github.com/maksimangeou/bankrecomendation/wiki/1.-Bank-Recommendation-System)
+1. [Описание системы](https://github.com/maksimangeou/bankrecomendation/wiki/1.-Bank-Recommendation-System)
 2. Требования
 3. Архитектура
 4. REST API документация
